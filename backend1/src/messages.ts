@@ -1,1 +1,5 @@
-export const INIT_GAME = "init_game";
+export const INIT_GAME: string = "init_game";
+export const MOVE: string = "move";
+export const GAME_OVER: string = "game_over";
+export const WHITE: string = "white";
+export const BLACK: string = "black";
