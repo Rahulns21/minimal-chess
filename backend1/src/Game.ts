@@ -7,16 +7,6 @@ interface Move {
     to: string;
 }
 
-type PlayerColor = "white" | "black";
-
-interface InitGameMessage {
-    type: "init_game";
-    payload: {
-        color: PlayerColor;
-    }
-}
-
-
 export class Game {
     public player1: WebSocket;
     public player2: WebSocket;
@@ -28,7 +18,12 @@ export class Game {
         this.player2 = player2;
         this.board = new Chess();
         this.startTime = new Date();
-        this.player1.send(JSON.stringify());
+        this.player1.send(JSON.stringify({
+            type: INIT_GAME,
+            payload: {
+                color: "white"
+            }
+        }));
         this.player2.send(JSON.stringify({
             type: INIT_GAME,
             payload: {
