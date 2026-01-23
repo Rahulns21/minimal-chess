@@ -12,6 +12,7 @@ export class Game {
     public player2: WebSocket;
     public board: Chess;
     private startTime: Date;
+    private moveCount: number = 0;
 
     constructor(player1: WebSocket, player2: WebSocket) {
         this.player1 = player1;
@@ -35,11 +36,11 @@ export class Game {
     makeMove(socket: WebSocket, move: Move) {
         if (socket === this.player1 || socket === this.player2) {
             // validate the type of move using zod
-            if (this.board.moves.length % 2 === 0 && socket !== this.player1) {
+            if (this.moveCount % 2 === 0 && socket !== this.player1) {
                 return;
             }
 
-            if (this.board.moves.length % 2 === 1 && socket !== this.player2) {
+            if (this.moveCount % 2 === 1 && socket !== this.player2) {
                 return;
             }
 
@@ -66,7 +67,7 @@ export class Game {
                 return;
             }
 
-            if (this.board.moves.length % 2 === 0) {
+            if (this.moveCount % 2 === 0) {
                 this.player2.emit(JSON.stringify({
                     type: MOVE,
                     payload: move
@@ -77,6 +78,7 @@ export class Game {
                     payload: move
                 }));
             }
+            this.moveCount++;
         }
     }
 }
