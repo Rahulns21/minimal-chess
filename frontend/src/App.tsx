@@ -5,14 +5,14 @@ import { Game } from './screens/Game';
 
 function App() {
   return (
-    <>
-      <BrowserRouter basename='/app'>
+    <div className='h-screen bg-[#302e2b]'>
+      <BrowserRouter>
         <Routes>
           <Route path='/' element={<Landing />} />
           <Route path='/game' element={<Game />} />
         </Routes>
       </BrowserRouter>
-    </>
+    </div>
   )
 }
 
